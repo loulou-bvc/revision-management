@@ -1,0 +1,14 @@
+{
+  "name": "Révision management",
+  "short_name": "Management",
+  "start_url": "./index.html#accueil",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7e4df",
+  "theme_color": "#e7e4df",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
