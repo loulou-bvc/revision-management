@@ -46,7 +46,7 @@ button{cursor:pointer}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 @media (max-width:760px){
   .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;z-index:30}
-  .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;min-width:68px;color:var(--mute)}
+  .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 4px;min-width:58px;color:var(--mute)}
   .tabs a[aria-current=page]{background:none;color:var(--br);font-weight:700}
 }
 @media (min-width:761px){body{padding-bottom:0}}
@@ -77,6 +77,7 @@ main{max-width:1040px;margin:0 auto;padding:clamp(18px,3.5vw,40px) max(16px,4vw)
     <a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</a>
     <a href="#cours" data-tab="cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Cours</a>
     <a href="#entrainement" data-tab="entrainement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>S’entraîner</a>
+    <a href="#outils" data-tab="outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M13 17h8M17 13v8"/></svg>Schémas</a>
     <a href="#partiel" data-tab="partiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Partiel</a>
   </nav>
 </header>
@@ -241,10 +242,55 @@ textarea{width:100%;min-height:110px;font-size:16px;padding:12px 14px;border-rad
 .mbox h2{font-size:24px;margin-bottom:8px}
 @media(max-width:600px){.opts.six{gap:8px}.opt.let{min-height:70px}}
 </style>
+<style>
+/* schémas */
+.sch{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:560px}
+.sch svg{display:block;width:100%;height:auto}
+.sch text{fill:var(--ink);font:500 11.5px "Schibsted Grotesk",system-ui,sans-serif}
+.sch text.b{font-weight:800}
+.sch text.a{fill:var(--br);font-weight:800}
+.sch .ln{fill:none;stroke:var(--ink);stroke-width:1.6}
+.sch .bx{fill:var(--soft);stroke:var(--ink);stroke-width:1.4}
+.sch .bx.o{fill-opacity:.55}
+.sch .hl{fill:var(--brz);stroke:var(--br);stroke-width:1.6}
+.sch .af{fill:var(--ink)}
+.model .sch{background:var(--bg)}
+.sch text.bq{fill:var(--mute);font-weight:800;font-size:14px}
+.sch text.cur{fill:var(--br);font-size:16px}
+.sch text.bok{fill:var(--good);font-weight:800}
+.sch text.bko{fill:var(--bad);font-weight:800}
+.blankfig{max-width:none}
+.bopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bopts .chip.good{background:var(--goodz);border-color:var(--good);color:var(--good)}
+.bopts .chip.fixed{background:var(--badz);border-color:var(--bad);color:var(--bad)}
+.bopts .chip.bad{border-color:var(--bad);animation:shake .3s}
+.bopts .chip[disabled]{cursor:default}
+.legend{display:grid;gap:6px;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend p{margin:0}
+.tag.s-probable{background:none;border:1.5px solid var(--br);padding:0 7px}
+.tag.s-connaitre{background:var(--soft);color:var(--ink)}
+.tag.s-culture{background:none;color:var(--mute);border:1px dashed var(--line)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.tool{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tool-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tool-h b{font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.tool-ty{margin:0;font-size:13px;color:var(--mute)}
+.tool-w{margin:0;font-size:14px}
+.tool-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.lex{display:grid;gap:0;background:var(--card);border-radius:14px;padding:4px 16px;margin-top:12px}
+.lexi{padding:12px 0;border-bottom:1px solid var(--line)}
+.lexi:last-child{border-bottom:0}
+.lexi b{font-weight:800;font-size:17px}
+.lexi p{margin:4px 0 0;font-size:15px}
+.mbox{max-height:90vh;overflow-y:auto}
+</style>
 <div class="sess" id="sess" role="dialog" aria-modal="true" aria-label="Session de révision"></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 
 <script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
